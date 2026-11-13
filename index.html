@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus timer · Mayank Pugalia</title>
+<meta name="description" content="Pomodoro, 25 and 5. Rings and notifies when a block ends, and keeps a log of the day.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Focus timer">
+<meta property="og:description" content="Pomodoro, 25 and 5. Rings and notifies when a block ends, and keeps a log of the day.">
+<meta property="og:url" content="https://maayank05.github.io/focus-timer/">
+<meta property="og:image" content="https://maayank05.github.io/focus-timer/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Mayank Pugalia">
+<meta name="theme-color" content="#161414">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}r.dataset.theme=t==='light'?'light':'dark';r.classList.add('js')})()</script>
+</head>
+<body>
+<header class="bar">
+  <div class="container bar__in">
+    <a class="bar__brand" href="https://mayank-pugalia-portfolio.vercel.app"><span class="bar__m" aria-hidden="true">m</span><span>Mayank Pugalia <span class="dim">· Focus timer</span></span></a>
+    <nav class="bar__links" aria-label="Project">
+      <a href="https://github.com/maayank05/focus-timer" rel="noopener">Source</a>
+      <button class="btn btn--small" type="button" data-theme-toggle>Light</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+<header class="doc-head">
+  <div class="doc-head__text">
+    <p class="eyebrow">One day build</p>
+    <h1>Focus timer</h1>
+    <p class="lead">Pomodoro, 25 and 5. Rings and notifies when a block ends, and keeps a log of the day.</p>
+  </div>
+</header>
+
+<section class="bench" aria-label="Focus timer">
+  <div class="bench__grid">
+    <div>
+      <div class="dial" data-dial>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="dial__ticks" cx="100" cy="100" r="93" pathLength="60"/>
+          <circle class="dial__track" cx="100" cy="100" r="80"/>
+          <circle class="dial__fill" cx="100" cy="100" r="80" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" data-fill/>
+        </svg>
+        <div class="dial__face">
+          <span class="dial__mode" data-mode>Focus</span>
+          <span class="dial__time" role="timer" data-time>25:00</span>
+          <span class="dial__task" data-task>Anaplan module</span>
+        </div>
+      </div>
+      <div class="timer-ctl">
+        <button class="btn btn--primary" type="button" data-start><span data-start-label>Start</span> <span class="btn__go"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg></span></button>
+        <button class="btn" type="button" data-reset>Reset</button>
+        <button class="btn" type="button" data-skip>Skip</button>
+      </div>
+      <p class="status" data-status aria-live="polite" style="text-align:center;margin-top:14px">Space starts and pauses.</p>
+    </div>
+    <div class="bench__side">
+      <div>
+        <span class="label" id="len-l">Length</span>
+        <div class="seg" role="radiogroup" aria-labelledby="len-l">
+          <label><input type="radio" name="len" value="25-5" checked><span>25 / 5</span></label>
+          <label><input type="radio" name="len" value="50-10"><span>50 / 10</span></label>
+          <label><input type="radio" name="len" value="15-3"><span>15 / 3</span></label>
+        </div>
+      </div>
+      <div>
+        <span class="label" id="task-l">Working on</span>
+        <div class="picks" role="radiogroup" aria-labelledby="task-l">
+          <label><input type="radio" name="task" value="Anaplan module" checked><span>Anaplan module</span></label>
+          <label><input type="radio" name="task" value="SQL query"><span>SQL query</span></label>
+          <label><input type="radio" name="task" value="Power BI report"><span>Power BI report</span></label>
+          <label><input type="radio" name="task" value="LeetCode problem"><span>LeetCode problem</span></label>
+          <label><input type="radio" name="task" value="Chess puzzle"><span>Chess puzzle</span></label>
+          <label><input type="radio" name="task" value="Something else"><span>Something else</span></label>
+        </div>
+      </div>
+      <div>
+        <span class="label">Alerts</span>
+        <button class="btn btn--small" type="button" data-notify>Turn on notifications</button>
+        <p class="note" data-notify-note style="margin-top:10px">A chime plays either way. Notifications reach you in another tab.</p>
+      </div>
+      <div>
+        <span class="label">Today</span>
+        <dl class="readout"><div><dt>focus blocks</dt><dd data-blocks>0</dd></div><div><dt>minutes focused</dt><dd data-mins>0</dd></div></dl>
+        <ol class="log" data-log aria-label="Focus blocks finished today"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="part" aria-labelledby="how-h">
+  <h2 id="how-h">How it's built</h2>
+  <div class="part__wide">
+    <ol class="how">
+      <li><b>Timestamps, not counters.</b><span>The end time is stored and the clock is redrawn from it, so a sleeping tab never drifts.</span></li>
+      <li><b>Notifications API.</b><span>Permission is asked only when you press the button, and the tab title counts down too.</span></li>
+      <li><b>No backend.</b><span>Today's blocks live in localStorage and reset at midnight.</span></li>
+    </ol>
+    <p class="hint"><span>The task list is a hint. Most of my working day is <a href="https://mayank-pugalia-portfolio.vercel.app/projects/enterprise-fpa.html">Anaplan modules</a>, SQL and Power BI, and outside work I play chess.</span></p>
+  </div>
+</section>
+</main>
+<footer class="container close">
+  <span>Built by <a href="https://mayank-pugalia-portfolio.vercel.app">Mayank Pugalia</a>, data analyst and Anaplan consultant in Jaipur.</span>
+  <nav aria-label="Footer">
+    <a href="https://mayank-pugalia-portfolio.vercel.app/#work">Portfolio</a>
+    <a href="https://github.com/maayank05/focus-timer" rel="noopener">Source</a>
+    <a href="mailto:mayankpugalia06@gmail.com">Email</a>
+  </nav>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
